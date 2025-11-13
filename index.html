@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Практична №10</title>
+    <style>
+        body { font-family: Arial; padding: 20px; background:#f7f7f7; }
+        .task { background:white; padding:15px; margin:15px auto; max-width:600px; border-radius:8px; }
+        .result { margin-top:8px; padding:8px; background:#eef5ff; border-radius:5px; min-height:20px; white-space:pre-wrap; }
+        button { margin-top:8px; }
+        button.cancel { background:#ff5a5a; color:white; }
+    </style>
+</head>
+<body>
+
+<h1>Практична №10 (форми замість prompt/alert)</h1>
+
+<!-- ================= ЗАДАЧА 1 ================= -->
+<div class="task">
+    <h2>Задача 1</h2>
+    <p>Перша літера стає великою</p>
+
+    <input type="text" id="s" placeholder="Введіть рядок">
+    <br>
+    <button onclick="task1()">Готово</button>
+    <button class="cancel" onclick="cancel1()">Скасувати</button>
+
+    <div class="result" id="res1"></div>
+</div>
+
+<!-- ================= ЗАДАЧА 2 ================= -->
+<div class="task">
+    <h2>Задача 2</h2>
+    <p>Перевірка на спам (слова «безкоштовно» або «гарантія»)</p>
+
+    <textarea id="message" rows="3" placeholder="Введіть повідомлення..."></textarea>
+    <br>
+    <button onclick="task2()">Перевірити</button>
+    <button class="cancel" onclick="cancel2()">Скасувати</button>
+
+    <div class="result" id="res2"></div>
+</div>
+
+<!-- ================= ЗАДАЧА 3 ================= -->
+<div class="task">
+    <h2>Задача 3</h2>
+    <p>Пошук підрядка в тексті</p>
+
+    <label>Рядок для пошуку:</label>
+    <textarea id="text" rows="3">бредуть бобри в сирі бори. бобри хоробрі, а для бобрят добрі</textarea>
+
+    <label>Підрядок:</label>
+    <input type="text" id="word" value="ри">
+
+    <br>
+    <button onclick="task3()">Знайти</button>
+    <button class="cancel" onclick="cancel3()">Скасувати</button>
+
+    <div class="result" id="res3"></div>
+</div>
+
+<script>
+// ========================= ЗАДАЧА 1 =========================
+function capitalizeFirst(str) {
+  if (str === "") return str; 
+  let first = str.charAt(0).toUpperCase();
+  let rest = str.slice(1);
+  return first + rest;
+}
+
+function task1() {
+  let s = document.getElementById("s").value;
+  let res = document.getElementById("res1");
+
+  if (s === "") res.textContent = "Порожній рядок!";
+  else res.textContent = "Результат: " + capitalizeFirst(s);
+}
+
+function cancel1() {
+  document.getElementById("s").value = "";
+  document.getElementById("res1").textContent = "";
+}
+
+
+
+// ========================= ЗАДАЧА 2 =========================
+function isSpam(str) {
+  let lower = str.toLowerCase();
+  let free = ~lower.indexOf("безкоштовно");
+  let guarantee = ~lower.indexOf("гарантія");
+  return free || guarantee;
+}
+
+function task2() {
+  let message = document.getElementById("message").value;
+  let res = document.getElementById("res2");
+
+  if (message === "") {
+    res.textContent = "Ви нічого не ввели.";
+    return;
+  }
+
+  let spam = isSpam(message);
+
+  if (spam) res.textContent = "True";
+  else res.textContent = "False";
+}
+
+function cancel2() {
+  document.getElementById("message").value = "";
+  document.getElementById("res2").textContent = "";
+}
+
+
+
+// ========================= ЗАДАЧА 3 =========================
+function findAll(text, word) {
+  if (word === "") {
+    return "Помилка: порожній рядок для пошуку!";
+  }
+
+  let result = "";
+  let from = 0;
+
+  while (true) {
+    let pos = text.indexOf(word, from);
+    if (pos === -1) break;
+    result = result + pos + " ";
+    from = pos + 1;
+  }
+
+  return result;
+}
+
+function task3() {
+  let text = document.getElementById("text").value;
+  let word = document.getElementById("word").value;
+  let res = document.getElementById("res3");
+
+  let found = findAll(text, word);
+
+  if (found === "Помилка: порожній рядок для пошуку!") {
+    res.textContent = found;
+    return;
+  }
+
+  res.textContent = "Усі позиції: " + found + "\nПозиції по черзі будуть показані у вікнах.";
+
+  // показуємо кожну позицію по черзі
+  let temp = "";
+  for (let i = 0; i < found.length; i++) {
+    let ch = found.charAt(i);
+
+    if (ch !== " ") {
+      temp = temp + ch;
+    } else {
+      alert("Позиція: " + temp);
+      temp = "";
+    }
+  }
+}
+
+function cancel3() {
+  document.getElementById("word").value = "";
+  document.getElementById("res3").textContent = "";
+}
+</script>
+
+</body>
+</html>
